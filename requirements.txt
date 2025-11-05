@@ -1,0 +1,9 @@
+supabase==2.7.4
+google-generativeai==0.7.2
+anthropic==0.34.1
+python-dotenv==1.0.1
+requests==2.31.0
+pydantic==2.5.0
+numpy==1.24.4
+pandas==2.1.4
+psycopg2-binary==2.9.9

@@ -1,0 +1,55 @@
+{
+  "name": "DevOps & Infrastructure",
+  "description": "DevOps, containerization, and infrastructure as code",
+  "extensions": [
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-containers",
+    "hashicorp.terraform",
+    "redhat.vscode-yaml",
+    "ms-kubernetes-tools.vscode-kubernetes-tools",
+    "ms-vscode.azure-account",
+    "ms-azuretools.vscode-azureterraform",
+    "ms-azure-devops.azure-pipelines",
+    "redhat.ansible",
+    "ms-vscode.powershell"
+  ],
+  "settings": {
+    "yaml.schemas": {
+      "https://raw.githubusercontent.com/docker/compose/master/compose/config/compose_spec.json": ["docker-compose.yml", "docker-compose.yaml"],
+      "https://json.schemastore.org/github-workflow.json": ".github/workflows/*.yml"
+    },
+    "files.associations": {
+      "*.yml": "yaml",
+      "*.yaml": "yaml",
+      "Dockerfile*": "dockerfile",
+      "*.tf": "terraform",
+      "*.tfvars": "terraform"
+    },
+    "terraform.languageServer.enable": true,
+    "docker.enableDockerComposeLanguageService": true,
+    "ansible.python.interpreterPath": "python3"
+  },
+  "tasks": [
+    {
+      "label": "Docker Build",
+      "type": "shell", 
+      "command": "docker",
+      "args": ["build", "-t", "${workspaceRootFolderName}", "."],
+      "group": "build"
+    },
+    {
+      "label": "Docker Compose Up",
+      "type": "shell",
+      "command": "docker-compose",
+      "args": ["up", "-d"],
+      "group": "build"
+    },
+    {
+      "label": "Terraform Plan",
+      "type": "shell",
+      "command": "terraform",
+      "args": ["plan"],
+      "group": "build"
+    }
+  ]
+}

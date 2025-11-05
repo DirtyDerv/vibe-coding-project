@@ -1,0 +1,62 @@
+{
+  "name": "Web Development",
+  "description": "Full-stack web development with modern frameworks",
+  "extensions": [
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "formulahendry.auto-rename-tag",
+    "ms-vscode.vscode-json",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.live-server",
+    "ritwickdey.liveserver",
+    "ms-vscode.vscode-css-peek",
+    "zignd.html-css-class-completion"
+  ],
+  "settings": {
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact",
+      "typescript": "typescriptreact"
+    },
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit",
+      "source.fixAll.eslint": "explicit"
+    },
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "javascript.preferences.importModuleSpecifier": "relative",
+    "css.validate": true,
+    "scss.validate": true,
+    "html.autoClosingTags": true
+  },
+  "file_patterns": [
+    "package.json",
+    "*.html",
+    "*.css",
+    "*.scss",
+    "*.js",
+    "*.jsx",
+    "*.ts",
+    "*.tsx",
+    "*.vue",
+    "*.svelte",
+    "next.config.js",
+    "vite.config.js",
+    "webpack.config.js",
+    "tailwind.config.js"
+  ],
+  "github_templates": {
+    "workflows": [
+      {
+        "name": "ci-cd-web.yml",
+        "content": "name: Web App CI/CD\n\non:\n  push:\n    branches: [ main, develop ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v3\n    - uses: actions/setup-node@v3\n      with:\n        node-version: '18'\n        cache: 'npm'\n    - run: npm ci\n    - run: npm run test\n    - run: npm run build\n  \n  deploy:\n    needs: test\n    runs-on: ubuntu-latest\n    if: github.ref == 'refs/heads/main'\n    steps:\n    - uses: actions/checkout@v3\n    - uses: actions/setup-node@v3\n      with:\n        node-version: '18'\n        cache: 'npm'\n    - run: npm ci\n    - run: npm run build\n    # Add your deployment steps here"
+      }
+    ],
+    "issue_templates": [
+      {
+        "name": "bug_report.md",
+        "content": "---\nname: Bug report\nabout: Create a report to help us improve\ntitle: '[BUG] '\nlabels: bug\nassignees: ''\n\n---\n\n**Describe the bug**\nA clear and concise description of what the bug is.\n\n**To Reproduce**\nSteps to reproduce the behavior:\n1. Go to '...'\n2. Click on '....'\n3. Scroll down to '....'\n4. See error\n\n**Expected behavior**\nA clear and concise description of what you expected to happen.\n\n**Screenshots**\nIf applicable, add screenshots to help explain your problem.\n\n**Browser (please complete the following information):**\n - OS: [e.g. iOS]\n - Browser [e.g. chrome, safari]\n - Version [e.g. 22]\n\n**Additional context**\nAdd any other context about the problem here."
+      }
+    ]
+  }
+}

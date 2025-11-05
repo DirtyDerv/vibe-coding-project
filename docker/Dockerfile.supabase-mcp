@@ -1,0 +1,21 @@
+# Dockerfile for Supabase PostgREST MCP Server
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package.json first for better caching
+COPY package.json /app/
+
+# Install dependencies
+RUN npm install
+
+# Install the PostgREST MCP server globally for CLI usage
+RUN npm install -g @supabase/mcp-server-postgrest@latest
+
+# Copy the wrapper script
+COPY mcp-server-wrapper.js /app/
+
+EXPOSE 3002
+
+# Start the MCP server wrapper
+CMD ["node", "mcp-server-wrapper.js"]

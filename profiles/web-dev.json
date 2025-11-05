@@ -1,0 +1,76 @@
+{
+  "name": "Web Development",
+  "description": "Modern web development with React, Vue, and full-stack frameworks",
+  "extensions": [
+    "ms-vscode.vscode-typescript-next",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "formulahendry.auto-rename-tag",
+    "ms-vscode.vscode-json",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.live-server",
+    "ritwickdey.liveserver",
+    "ms-vscode.vscode-css-peek",
+    "zignd.html-css-class-completion",
+    "ms-vscode.vscode-eslint",
+    "dbaeumer.vscode-eslint",
+    "octref.vetur",
+    "johnsoncodehk.volar",
+    "ms-vscode.vscode-react-native"
+  ],
+  "settings": {
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact",
+      "typescript": "typescriptreact"
+    },
+    "typescript.preferences.includePackageJsonAutoImports": "on",
+    "javascript.preferences.includePackageJsonAutoImports": "on",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "prettier.semi": true,
+    "prettier.singleQuote": true,
+    "prettier.tabWidth": 2,
+    "files.associations": {
+      "*.jsx": "javascriptreact",
+      "*.tsx": "typescriptreact"
+    },
+    "eslint.validate": [
+      "javascript",
+      "javascriptreact",
+      "typescript", 
+      "typescriptreact"
+    ],
+    "css.lint.unknownAtRules": "ignore"
+  },
+  "tasks": [
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "group": "build"
+    },
+    {
+      "label": "Start Dev Server",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "group": "build",
+      "isBackground": true
+    },
+    {
+      "label": "Build Production",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "group": "build"
+    }
+  ],
+  "github_templates": {
+    "issue_templates": ["bug_report", "feature_request"],
+    "pull_request_template": true
+  }
+}

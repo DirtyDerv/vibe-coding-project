@@ -1,0 +1,54 @@
+{
+  "name": "Data Science",
+  "description": "Data analysis, machine learning, and scientific computing",
+  "extensions": [
+    "ms-python.python",
+    "ms-python.pylance",
+    "ms-toolsai.jupyter",
+    "ms-python.flake8",
+    "ms-python.black-formatter",
+    "quarto.quarto",
+    "redhat.vscode-yaml",
+    "ms-vscode.hexeditor"
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "./venv/Scripts/python.exe",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.formatting.provider": "black",
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,
+    "jupyter.askForKernelRestart": false,
+    "jupyter.interactiveWindowMode": "perFile",
+    "files.associations": {
+      "*.qmd": "quarto"
+    }
+  },
+  "file_patterns": [
+    "*.py",
+    "*.ipynb",
+    "*.qmd",
+    "requirements.txt",
+    "environment.yml",
+    "conda.yml",
+    "*.csv",
+    "*.json",
+    "*.parquet",
+    "*.h5",
+    "*.pkl",
+    "Pipfile"
+  ],
+  "github_templates": {
+    "workflows": [
+      {
+        "name": "data-science-ci.yml",
+        "content": "name: Data Science CI\n\non:\n  push:\n    branches: [ main, develop ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        python-version: [3.9, 3.10, 3.11]\n    \n    steps:\n    - uses: actions/checkout@v3\n    - name: Set up Python ${{ matrix.python-version }}\n      uses: actions/setup-python@v3\n      with:\n        python-version: ${{ matrix.python-version }}\n    \n    - name: Cache pip\n      uses: actions/cache@v3\n      with:\n        path: ~/.cache/pip\n        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}\n        restore-keys: |\n          ${{ runner.os }}-pip-\n    \n    - name: Install dependencies\n      run: |\n        python -m pip install --upgrade pip\n        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\n        pip install pytest pytest-cov\n    \n    - name: Test with pytest\n      run: |\n        pytest --cov=./ --cov-report=xml\n    \n    - name: Upload coverage to Codecov\n      uses: codecov/codecov-action@v3\n      with:\n        file: ./coverage.xml"
+      }
+    ],
+    "issue_templates": [
+      {
+        "name": "data_question.md",
+        "content": "---\nname: Data Question\nabout: Ask about data analysis or methodology\ntitle: '[DATA] '\nlabels: question, data\nassignees: ''\n\n---\n\n**Dataset**\nDescribe the dataset you're working with:\n- Size:\n- Format:\n- Source:\n\n**Question**\nWhat analysis question are you trying to answer?\n\n**Approach**\nWhat methods have you tried so far?\n\n**Expected Outcome**\nWhat kind of result are you looking for?\n\n**Additional Context**\nAdd any other context about the analysis here."
+      }
+    ]
+  }
+}

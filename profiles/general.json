@@ -1,0 +1,28 @@
+{
+  "name": "General Development",
+  "description": "General purpose development environment",
+  "extensions": [
+    "ms-vscode.vscode-json",
+    "redhat.vscode-yaml",
+    "yzhang.markdown-all-in-one",
+    "ms-vscode.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-typescript-next",
+    "ms-vscode.hexeditor",
+    "ms-vscode.remote-repositories"
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "editor.wordWrap": "on",
+    "editor.rulers": [80, 120],
+    "workbench.colorTheme": "GitHub Dark Default"
+  },
+  "tasks": [],
+  "github_templates": {
+    "issue_templates": ["general"],
+    "pull_request_template": true
+  }
+}

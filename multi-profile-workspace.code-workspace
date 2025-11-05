@@ -1,0 +1,141 @@
+{
+    "folders": [
+        {
+            "name": "AI Workspace Root",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "workbench.colorTheme": "GitHub Dark Default",
+        "editor.fontSize": 14,
+        "editor.fontFamily": "'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace",
+        "editor.fontLigatures": true,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll": "explicit"
+        },
+        "git.autofetch": true,
+        "github.copilot.enable": {
+            "*": true,
+            "yaml": true,
+            "plaintext": true,
+            "markdown": true
+        },
+        "continue.enableTabAutocomplete": true,
+        "workbench.startupEditor": "welcomePageInEmptyWorkbench",
+        "terminal.integrated.defaultProfile.windows": "PowerShell",
+        "python.defaultInterpreterPath": "./venv/Scripts/python.exe",
+        "python.analysis.autoImportCompletions": true,
+        "python.analysis.typeCheckingMode": "basic",
+        "files.associations": {
+            "*.json": "jsonc"
+        },
+        "workbench.iconTheme": "vscode-icons",
+        "editor.minimap.enabled": true,
+        "editor.rulers": [80, 120],
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 1000,
+        "workbench.panel.defaultLocation": "bottom",
+        "terminal.integrated.fontSize": 12
+    },
+    "extensions": {
+        "recommendations": [
+            "github.copilot",
+            "github.copilot-chat",
+            "continue.continue",
+            "ms-python.python",
+            "ms-python.pylance",
+            "ms-vscode.vscode-typescript-next",
+            "bradlc.vscode-tailwindcss",
+            "esbenp.prettier-vscode",
+            "ms-vscode.vscode-json",
+            "redhat.vscode-yaml",
+            "ms-vscode.powershell",
+            "ms-vscode-remote.remote-containers",
+            "ms-azuretools.vscode-docker",
+            "github.vscode-github-actions",
+            "github.vscode-pull-request-github",
+            "gitlens.gitlens",
+            "vscode-icons-team.vscode-icons",
+            "ms-vscode.theme-github",
+            "formulahendry.auto-rename-tag",
+            "christian-kohler.path-intellisense",
+            "streetsidesoftware.code-spell-checker",
+            "ms-vscode.hexeditor",
+            "ms-toolsai.jupyter",
+            "supabase.supabase"
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Start Docker Supabase",
+                "type": "shell",
+                "command": "docker-compose",
+                "args": [
+                    "-f",
+                    "docker/docker-compose.yml",
+                    "up",
+                    "-d"
+                ],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Stop Docker Supabase",
+                "type": "shell",
+                "command": "docker-compose",
+                "args": [
+                    "-f",
+                    "docker/docker-compose.yml",
+                    "down"
+                ],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Setup AI Workspace",
+                "type": "shell",
+                "command": "python",
+                "args": [
+                    "scripts/setup_workspace.py"
+                ],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Detect Project Type",
+                "type": "shell",
+                "command": "python",
+                "args": [
+                    "scripts/profile_manager.py",
+                    "--detect"
+                ],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "panel": "new"
+                },
+                "problemMatcher": []
+            }
+        ]
+    }
+}
